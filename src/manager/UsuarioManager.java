@@ -59,4 +59,10 @@ public class UsuarioManager {
     public List<TipoConta> listarTiposConta() {
         return db.getTiposConta();
     }
+
+    public void removerUsuario(Usuario usuario) {
+        if (usuario == null) return;
+        db.getUsuarios().remove(usuario);
+    }
+}
 }
