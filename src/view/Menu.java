@@ -44,7 +44,7 @@ public class Menu {
             System.out.println("12. Excluir Usuário");
             System.out.println("0. Sair");
 
-            opcao = lerInteiroNoIntervalo("Escolha uma opção: ", 0, 11);
+            opcao = lerInteiroNoIntervalo("Escolha uma opção: ", 0, 12);
 
             switch (opcao) {
                 case 1:
