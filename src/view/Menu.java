@@ -41,7 +41,7 @@ public class Menu {
             System.out.println("8. Salvar no Banco (Fazer Backup)");
             System.out.println("9. Editar Usuário (Dados ou Permissões)");
             System.out.println("10. Editar Equipe");
-            System.out.println("11. Editar Projeto");
+            System.out.println("12. Excluir Usuário");
             System.out.println("0. Sair");
 
             opcao = lerInteiroNoIntervalo("Escolha uma opção: ", 0, 11);
@@ -79,6 +79,9 @@ public class Menu {
                     break;
                 case 11:
                     editarProjeto();
+                    break;
+                case 12:
+                    excluirUsuario();
                     break;
                 case 0:
                     salvarBanco();
@@ -545,7 +548,36 @@ public class Menu {
         salvarBanco();
     }
 
-    private void editarProjeto() {
+    private void excluirUsuario() {
+        System.out.println("\n--- Excluir Usuário ---");
+        List<Usuario> listU = usuarioManager.listarUsuarios();
+        if (listU.isEmpty()) {
+            System.out.println("Nenhum usuário cadastrado.");
+            return;
+        }
+        for (int i = 0; i < listU.size(); i++) {
+            System.out.println((i + 1) + " - " + listU.get(i).getNomeCompleto() + " (" + listU.get(i).getLogin() + ")");
+        }
+        int opcaoU = lerInteiroNoIntervalo("Selecione o usuário a excluir (0 para cancelar): ", 0, listU.size());
+        if (opcaoU == 0) return;
+        Usuario usuario = listU.get(opcaoU - 1);
+        System.out.print("Confirma exclusão de " + usuario.getNomeCompleto() + "? (S/N): ");
+        if (!lerConfirmacao("")) {
+            System.out.println("Exclusão cancelada.");
+            return;
+        }
+        // Remove user from equipes
+        for (Equipe eq : equipeManager.listarEquipes()) {
+            eq.removerMembro(usuario);
+        }
+        // Remove user from projetos como gerente
+        for (Projeto proj : projetoManager.listarProjetos()) {
+            proj.removerGerente(usuario);
+        }
+        usuarioManager.removerUsuario(usuario);
+        System.out.println("Usuário excluído com sucesso.");
+        salvarBanco();
+    }
         System.out.println("\n--- Editar Projeto ---");
         List<Projeto> listP = projetoManager.listarProjetos();
         if (listP.isEmpty()) {
